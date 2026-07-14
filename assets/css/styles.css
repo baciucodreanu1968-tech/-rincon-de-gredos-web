@@ -171,8 +171,14 @@ section { padding: 4.5rem 0; }
   border-radius: 6px;
   overflow: hidden;
   box-shadow: 0 2px 14px rgba(34,54,74,0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
-.room-card img { height: 220px; width: 100%; object-fit: cover; }
+.room-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(34,54,74,0.18);
+}
+.room-card img { height: 220px; width: 100%; object-fit: cover; transition: transform 0.4s ease; }
+.room-card:hover img { transform: scale(1.08); }
 .room-card-body { padding: 1.25rem; }
 .room-card h3 { font-size: 1.15rem; margin-bottom: 0.4rem; }
 .room-card p { font-size: 0.92rem; color: var(--color-stone); }
@@ -198,11 +204,20 @@ section { padding: 4.5rem 0; }
 @media (min-width: 700px) {
   .gallery-grid { grid-template-columns: repeat(4, 1fr); }
 }
+.gallery-item {
+  overflow: hidden;
+  border-radius: 4px;
+}
 .gallery-grid img {
   height: 180px;
   width: 100%;
   object-fit: cover;
   border-radius: 4px;
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+.gallery-item:hover img {
+  transform: scale(1.1);
+  filter: brightness(1.05);
 }
 @media (min-width: 700px) {
   .gallery-grid img { height: 220px; }
@@ -223,7 +238,8 @@ section { padding: 4.5rem 0; }
 @media (min-width: 800px) {
   .entorno-grid { grid-template-columns: 1fr 1fr; }
 }
-.entorno-grid img { border-radius: 6px; }
+.entorno-grid img { border-radius: 6px; transition: transform 0.4s ease; }
+.entorno-grid img:hover { transform: scale(1.03); }
 .experience-list { list-style: none; margin-top: 1.5rem; }
 .experience-list li {
   padding: 0.6rem 0;
